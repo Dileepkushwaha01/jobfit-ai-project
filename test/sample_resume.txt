@@ -1,0 +1,28 @@
+John Doe
+Full Stack JavaScript Developer
+Email: john.doe.dev@example.com | Phone: (555) 019-2834 | Portfolio: https://johndoe.dev | GitHub: https://github.com/johndoe
+
+PROFESSIONAL SUMMARY
+Experienced Software Engineer with 4+ years of hands-on experience building modern, scalable web applications and RESTful APIs using JavaScript, TypeScript, React, Next.js, Node.js, Express, and PostgreSQL. Proven track record in designing cloud architectures on AWS, containerizing microservices with Docker, and optimizing database query performance.
+
+TECHNICAL SKILLS
+• Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3, Python, SQL
+• Frontend Frameworks: React, React.js, Next.js, Redux, Tailwind CSS, Bootstrap, Vite
+• Backend & APIs: Node.js, Express.js, REST API, GraphQL, Microservices
+• Databases: PostgreSQL, MongoDB, Redis, MySQL
+• Cloud & DevOps: AWS (S3, EC2, Lambda), Docker, Kubernetes, CI/CD, Git, GitHub Actions, Linux
+• Testing & Methodologies: Jest, Cypress, Agile, Scrum
+
+WORK EXPERIENCE
+Senior Full Stack Developer | TechVanguard Solutions (2022 - Present)
+• Architected and developed a high-traffic SaaS customer portal using React, Next.js, Node.js, and PostgreSQL serving 100k+ active users.
+• Migrated monolithic services to containerized Docker microservices on AWS, reducing deployment downtime by 40%.
+• Built automated CI/CD pipelines using GitHub Actions for automated unit testing with Jest and seamless deployments.
+
+Frontend Engineer | CloudPulse Interactive (2020 - 2022)
+• Developed responsive and interactive web interfaces using JavaScript, React, and Tailwind CSS.
+• Integrated GraphQL and RESTful APIs for real-time analytics dashboards.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Technology (Graduated 2020)

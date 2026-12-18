@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobFit AI | Universal Job Discovery, Comparison & Shortlisting for All Professions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="logo-title">JobFit <span class="gradient-text">AI</span></h1>
+          <p class="logo-subtitle">Universal Job Discovery & Shortlist Portal (All Professions)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Shortlist Tracker Header Button -->
+        <button id="shortlistHeaderBtn" class="header-action-btn" onclick="openShortlistModal()">
+          <span class="btn-icon">⭐</span>
+          <span>My Shortlist</span>
+          <span id="shortlistCountBadge" class="action-count-badge">0</span>
+        </button>
+
+        <!-- Compare Header Button -->
+        <button id="compareHeaderBtn" class="header-action-btn" onclick="openCompareModal()">
+          <span class="btn-icon">⚖️</span>
+          <span>Compare</span>
+          <span id="compareCountBadge" class="action-count-badge">0</span>
+        </button>
+
+        <div class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="liveJobsCount">AI Matching Engine Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <h2 class="hero-heading">One Portal. <span class="gradient-text">All Professions</span>. Matched & Compared.</h2>
+      <p class="hero-desc">Upload your resume for <strong>ANY career</strong> — Marketing, Sales, HR, Finance, Design, Operations, Engineering & Tech. Search, compare side-by-side, shortlist, and apply directly.</p>
+    </section>
+
+    <!-- Upload & Input Tabs -->
+    <section class="card upload-card">
+      <div class="tabs-header">
+        <button class="tab-btn active" id="tabUploadBtn" onclick="switchTab('upload')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Upload Resume (Any Profile - PDF / TXT)
+        </button>
+        <button class="tab-btn" id="tabTextBtn" onclick="switchTab('text')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 7 4 4 20 4 20 7"></polyline>
+            <line x1="9" y1="20" x2="15" y2="20"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+          </svg>
+          Paste CV Text
+        </button>
+        <button class="tab-btn" id="tabDemoBtn" onclick="switchTab('demo')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Explore Diverse Career Demos
+        </button>
+      </div>
+
+      <!-- Tab 1: File Upload -->
+      <div id="tabUpload" class="tab-content active">
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="cvFileInput" accept=".pdf,.txt,.doc,.docx" style="display: none;">
+          <div class="drop-zone-content">
+            <div class="upload-icon-wrapper">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                <path d="M12 12v9"></path>
+                <path d="m16 16-4-4-4 4"></path>
+              </svg>
+            </div>
+            <h3 class="drop-title">Drag & drop your resume here, or <span class="browse-link">browse files</span></h3>
+            <p class="drop-subtitle">Valid for ALL industries: Sales, Marketing, HR, Finance, Operations, Design, Engineering & Tech</p>
+            <div id="selectedFileInfo" class="selected-file-info hidden">
+              <span class="file-name" id="selectedFileName"></span>
+              <button class="remove-file-btn" onclick="clearSelectedFile(event)">×</button>
+            </div>
+          </div>
+        </div>
+        <div class="upload-actions">
+          <button id="uploadSubmitBtn" class="btn btn-primary" onclick="submitUploadedCV()">
+            <span>Analyze Resume & Match Jobs with JobFit AI</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Paste Text -->
+      <div id="tabText" class="tab-content">
+        <div class="text-input-wrapper">
+          <textarea id="cvTextInput" class="cv-textarea" placeholder="Paste your resume / CV text here (Summary, Skills, Work Experience, Education)..." rows="7"></textarea>
+        </div>
+        <div class="upload-actions">
+          <button class="btn btn-primary" onclick="submitTextCV()">
+            <span>Analyze Text & Match Jobs</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Diverse Multi-Industry Demo Profiles -->
+      <div id="tabDemo" class="tab-content">
+        <p class="demo-intro">Select any profession below to test JobFit AI's universal matching engine across diverse career domains:</p>
+        <div class="demo-profiles-grid">
+          <!-- 1. Digital Marketing -->
+          <div class="demo-card" onclick="loadDemoProfile('digital_marketing')">
+            <div class="demo-badge">📈 Marketing & Growth</div>
+            <h4>Senior Digital Marketing & Growth Lead</h4>
+            <p class="demo-desc">Performance Marketing, Google Ads, Meta Ads, SEO, Analytics, Content Strategy</p>
+            <button class="btn-demo-select">Load Marketing Profile →</button>
+          </div>
+
+          <!-- 2. HR / Talent Partner -->
+          <div class="demo-card" onclick="loadDemoProfile('hr_recruiter')">
+            <div class="demo-badge">👥 Human Resources (HR)</div>
+            <h4>Senior Talent Acquisition & HRBP</h4>
+            <p class="demo-desc">Executive Recruiting, HR Policies, Employee Engagement, Workday, HRMS, Payroll</p>
+            <button class="btn-demo-select">Load HR Profile →</button>
+          </div>
+
+          <!-- 3. Finance & Accounting -->
+          <div class="demo-card" onclick="loadDemoProfile('financial_analyst')">
+            <div class="demo-badge">📊 Finance & Accounting</div>
+            <h4>Senior Financial Analyst & Corporate Accounting</h4>
+            <p class="demo-desc">Financial Modeling, Advanced Excel, Tally, Auditing, Tax Consulting, Budgeting</p>
+            <button class="btn-demo-select">Load Finance Profile →</button>
+          </div>
+
+          <!-- 4. Sales & BizDev -->
+          <div class="demo-card" onclick="loadDemoProfile('sales_manager')">
+            <div class="demo-badge">💼 Sales & Business Dev</div>
+            <h4>Enterprise Sales & Business Development</h4>
+            <p class="demo-desc">B2B Sales, CRM, Salesforce, Lead Gen, Negotiation, Key Account Management</p>
+            <button class="btn-demo-select">Load Sales Profile →</button>
+          </div>
+
+          <!-- 5. UI/UX Design -->
+          <div class="demo-card" onclick="loadDemoProfile('uiux_designer')">
+            <div class="demo-badge">🎨 Design & Creative</div>
+            <h4>Senior UI/UX & Product Designer</h4>
+            <p class="demo-desc">Figma, User Research, Wireframing, Prototyping, Design Systems, Adobe Suite</p>
+            <button class="btn-demo-select">Load Design Profile →</button>
+          </div>
+
+          <!-- 6. Technology / Full Stack -->
+          <div class="demo-card" onclick="loadDemoProfile('tech_fullstack')">
+            <div class="demo-badge">💻 Tech & Software</div>
+            <h4>Full Stack JavaScript Developer</h4>
+            <p class="demo-desc">React, Node.js, Express, PostgreSQL, AWS Cloud, REST API, Docker, TypeScript</p>
+            <button class="btn-demo-select">Load Tech Profile →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State Indicator -->
+    <div id="loadingIndicator" class="loading-container hidden">
+      <div class="spinner"></div>
+      <p id="loadingStatusText">JobFit AI is analyzing skills and searching web job feeds...</p>
+    </div>
+
+    <!-- Candidate Profile Extracted Card -->
+    <section id="profileSection" class="card profile-card hidden">
+      <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">AI</div>
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <h3 id="profileName">Candidate Profile</h3>
+            <span id="profileRoleBadge" class="badge badge-primary">Professional Specialist</span>
+            <span id="profileCategoryBadge" class="badge badge-category">Marketing & Growth</span>
+            <span id="profileExpBadge" class="badge badge-outline">Mid-Level</span>
+            <span id="profileLocationBadge" class="badge badge-location">📍 Location Detected</span>
+          </div>
+          <p id="profileSummary" class="profile-summary"></p>
+          <div class="profile-meta" id="profileMeta"></div>
+        </div>
+      </div>
+
+      <!-- Detected Skills Breakdown -->
+      <div class="skills-breakdown">
+        <div class="skills-header-row">
+          <h4 class="section-title">Extracted Skills & Competencies (<span id="totalSkillsCount">0</span> detected)</h4>
+          <span class="skills-hint">💡 Matched live across Google, LinkedIn, Naukri, Indeed & Company Portals</span>
+        </div>
+        <div id="skillsPillsContainer" class="skills-pills-container">
+          <!-- Dynamic Skill Pills -->
+        </div>
+      </div>
+
+      <!-- Google for Jobs Universal Web Feature Card -->
+      <div id="googleJobsFeatureCard" class="google-jobs-card">
+        <div class="google-jobs-content">
+          <div class="google-logo-badge">
+            <span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span>
+            <span class="gjobs-tag">for Jobs</span>
+          </div>
+          <div>
+            <h4 class="google-jobs-title">Search All Internet & Web Jobs Matching Your CV</h4>
+            <p class="google-jobs-desc" id="googleJobsQueryDesc">
+              Google for Jobs automatically crawls millions of company career sites, Glassdoor, Monster, LinkedIn & job boards worldwide.
+            </p>
+          </div>
+        </div>
+        <a id="googleJobsDirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-google-jobs">
+          <span>Search on Google for Jobs ↗</span>
+        </a>
+      </div>
+
+      <!-- 1-Click Multi-Portal Deep Search Shortcuts -->
+      <div class="portal-shortcuts-section">
+        <div class="shortcuts-title">🚀 1-Click Portal Searches (Pre-filtered with your CV skills & role):</div>
+        <div id="portalShortcutsContainer" class="portal-shortcuts-grid">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section with Multi-Criteria Filters -->
+    <section id="resultsSection" class="results-section hidden">
+      <!-- Multi-Criteria Filters Toolbar -->
+      <div class="toolbar-card">
+        <!-- Universal Keyword Search -->
+        <div class="toolbar-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="jobSearchInput" placeholder="Search by title, skills, company (Google, Deloitte, Swiggy), perks, keywords..." oninput="filterJobsLocally()">
+        </div>
+        
+        <!-- Multi-Criteria Dropdowns Grid -->
+        <div class="toolbar-controls-grid">
+          <!-- 1. Domain / Industry Filter -->
+          <div class="filter-dropdown-group">
+            <label for="roleFilterSelect">💼 Career Domain:</label>
+            <select id="roleFilterSelect" onchange="filterJobsLocally()">
+              <option value="all">All Domains & Professions</option>
+              <option value="marketing">Marketing & Growth</option>
+              <option value="sales">Sales & Business Development</option>
+              <option value="finance">Finance & Accounting</option>
+              <option value="human resources">Human Resources (HR)</option>
+              <option value="design">Design & Creative</option>
+              <option value="operations">Operations & Customer Success</option>
+              <option value="engineering">Engineering & Manufacturing</option>
+              <option value="healthcare">Healthcare & Sciences</option>
+              <option value="technology">Technology & Software</option>
+            </select>
+          </div>
+
+          <!-- 2. Company Filter -->
+          <div class="filter-dropdown-group">
+            <label for="companyFilterSelect">🏢 Company:</label>
+            <select id="companyFilterSelect" onchange="filterJobsLocally()">
+              <option value="all">All Companies</option>
+              <option value="google">Google</option>
+              <option value="microsoft">Microsoft</option>
+              <option value="amazon">Amazon</option>
+              <option value="deloitte">Deloitte</option>
+              <option value="ernst">Ernst & Young (EY)</option>
+              <option value="swiggy">Swiggy</option>
+              <option value="zomato">Zomato</option>
+              <option value="flipkart">Flipkart</option>
+              <option value="razorpay">Razorpay</option>
+              <option value="uber">Uber</option>
+              <option value="infosys">Infosys</option>
+              <option value="tcs">TCS</option>
+              <option value="stripe">Stripe</option>
+              <option value="larsen">Larsen & Toubro (L&T)</option>
+              <option value="novartis">Novartis</option>
+            </select>
+          </div>
+
+          <!-- 3. Location Filter -->
+          <div class="filter-dropdown-group">
+            <label for="locationFilterSelect">📍 Location:</label>
+            <select id="locationFilterSelect" onchange="filterJobsLocally()">
+              <option value="all">All Locations</option>
+              <option value="india">🇮🇳 All India</option>
+              <option value="bengaluru">Bengaluru / Bangalore</option>
+              <option value="hyderabad">Hyderabad</option>
+              <option value="pune">Pune</option>
+              <option value="delhi">Delhi NCR / Noida / Gurgaon</option>
+              <option value="mumbai">Mumbai</option>
+              <option value="chennai">Chennai</option>
+              <option value="remote">🌐 Remote (Work From Home)</option>
+              <option value="usa">🇺🇸 United States</option>
+              <option value="global">🌍 Worldwide / Global</option>
+            </select>
+          </div>
+
+          <!-- 4. Experience Filter -->
+          <div class="filter-dropdown-group">
+            <label for="expFilterSelect">🎯 Experience Level:</label>
+            <select id="expFilterSelect" onchange="filterJobsLocally()">
+              <option value="all">All Experience Levels</option>
+              <option value="junior">Entry / Junior (0-2 yrs)</option>
+              <option value="mid">Mid-Level (2-5 yrs)</option>
+              <option value="senior">Senior (5+ yrs)</option>
+            </select>
+          </div>
+
+          <!-- 5. Platform Filter -->
+          <div class="filter-dropdown-group">
+            <label for="portalFilterSelect">🌐 Source Platform:</label>
+            <select id="portalFilterSelect" onchange="filterJobsLocally()">
+              <option value="all">All Platforms</option>
+              <option value="google">Google Careers</option>
+              <option value="microsoft">Microsoft Careers</option>
+              <option value="amazon">Amazon Careers</option>
+              <option value="linkedin">LinkedIn Jobs</option>
+              <option value="naukri">Naukri.com</option>
+              <option value="indeed">Indeed</option>
+              <option value="partner">Corporate Direct Careers</option>
+              <option value="web">Web Feeds (Jobicy/Remotive)</option>
+            </select>
+          </div>
+
+          <!-- 6. Min Match Score -->
+          <div class="score-filter-group">
+            <label for="scoreFilterSelect">Match Score:</label>
+            <select id="scoreFilterSelect" onchange="filterJobsLocally()">
+              <option value="0">All Matches</option>
+              <option value="50">50%+</option>
+              <option value="70">70%+</option>
+              <option value="85">85%+ High</option>
+            </select>
+          </div>
+
+          <!-- Remote Toggle -->
+          <label class="toggle-control">
+            <input type="checkbox" id="remoteFilterCheck" onchange="filterJobsLocally()">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Remote Only</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Results Count Header -->
+      <div class="results-header">
+        <div>
+          <h3 class="results-title">JobFit AI Universal Job Matches</h3>
+          <p id="resultsStats" class="results-stats">Showing jobs ranked by relevance to your profile</p>
+        </div>
+        <div class="results-legend">
+          <span class="legend-item"><span class="legend-dot green"></span> High Match (80%+)</span>
+          <span class="legend-item"><span class="legend-dot purple"></span> Strong Match (60%+)</span>
+        </div>
+      </div>
+
+      <!-- Jobs Grid -->
+      <div id="jobsGrid" class="jobs-grid">
+        <!-- Dynamic Job Cards will be injected here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Comparison Floating Bar -->
+  <div id="floatingCompareBar" class="floating-compare-bar hidden">
+    <div class="compare-bar-content">
+      <div class="compare-bar-info">
+        <span class="compare-icon">⚖️</span>
+        <span><strong id="compareBarCount">0</strong> / 3 Jobs Selected for Comparison</span>
+      </div>
+      <div class="compare-bar-actions">
+        <button class="btn btn-sm btn-secondary" onclick="clearComparisonList()">Clear</button>
+        <button class="btn btn-sm btn-primary" onclick="openCompareModal()">Compare Side-by-Side →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Job Details Modal -->
+  <div id="jobDetailsModal" class="modal-overlay hidden" onclick="closeJobDetailsModal(event)">
+    <div class="modal-container" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span id="modalJobPortalBadge" class="job-portal-badge portal-badge-google">Google Careers</span>
+          <h3 id="modalJobTitle" class="modal-title">Role Title</h3>
+          <div id="modalJobCompanyRow" class="modal-company-row">🏢 Company • 📍 Location</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeJobDetailsModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-match-summary">
+          <div class="match-score-badge green" id="modalJobScoreBadge">🎯 95% Match</div>
+          <p id="modalJobMatchReason" class="modal-match-reason"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-section-heading">Compensation & Role Details</h4>
+          <div class="modal-meta-grid">
+            <div class="modal-meta-card">
+              <span class="meta-card-label">Estimated Salary / Compensation</span>
+              <span class="meta-card-val" id="modalJobSalary">Competitive</span>
+            </div>
+            <div class="modal-meta-card">
+              <span class="meta-card-label">Employment Type</span>
+              <span class="meta-card-val" id="modalJobType">Full-time</span>
+            </div>
+            <div class="modal-meta-card">
+              <span class="meta-card-label">Experience Required</span>
+              <span class="meta-card-val" id="modalJobExp">Mid-Level</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-section-heading">Key Skills & Competencies</h4>
+          <div id="modalJobSkillsContainer" class="job-skills-tags"></div>
+        </div>
+
+        <div class="modal-section" id="modalJobPerksSection">
+          <h4 class="modal-section-heading">Company Perks & Benefits</h4>
+          <div id="modalJobPerksContainer" class="perks-tags-container"></div>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-section-heading">Role Description & Responsibilities</h4>
+          <p id="modalJobDescription" class="modal-description-text"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modalShortlistBtn" class="btn btn-secondary" onclick="toggleShortlistFromModal()">
+          <span>⭐ Shortlist Job</span>
+        </button>
+        <a id="modalApplyBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span>Apply on Company Portal ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Side-by-Side Comparison Modal -->
+  <div id="compareModal" class="modal-overlay hidden" onclick="closeCompareModal(event)">
+    <div class="modal-container modal-wide" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">⚖️ Side-by-Side Job Comparison</h3>
+          <p class="modal-subtitle">Compare Match Scores, compensation, and required competencies to pick the best role.</p>
+        </div>
+        <button class="modal-close-btn" onclick="closeCompareModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="compareTableContainer" class="compare-table-container">
+          <!-- Dynamic Side-by-Side Comparison Grid -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="clearComparisonList(); closeCompareModal();">Clear Comparison</button>
+        <button class="btn btn-primary" onclick="closeCompareModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Shortlisted Jobs / Application Tracker Modal -->
+  <div id="shortlistModal" class="modal-overlay hidden" onclick="closeShortlistModal(event)">
+    <div class="modal-container modal-wide" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">⭐ My Shortlisted Jobs & Application Tracker</h3>
+          <p class="modal-subtitle">Track your saved positions across all portals, update status, and apply when ready.</p>
+        </div>
+        <button class="modal-close-btn" onclick="closeShortlistModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="shortlistContainer" class="shortlist-cards-list">
+          <!-- Dynamic Shortlisted Items -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeShortlistModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>JobFit AI &copy; Universal Job Discovery, Comparison & Shortlisting Engine for All Professions.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
